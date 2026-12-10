@@ -1,37 +1,32 @@
 package tp2_co;
 
-public class PokemonPlante  extends Pokemon{
-	
-	public PokemonPlante (String s) {
-		super(s , TypePokemon.Plante);
-	}
-	public void attaquer(Pokemon p) {
-		p.subir(this);
-		if(p.IsKO()) {
-			p.log("Ahhhhh je suis tombé au combat ");
-		}
-		else {
-			p.log("J'ai résisté à ton attaque avec : " +p.hp + "hp restant ");
-			
-		}
-		
-	}
-	public  void subir(Pokemon p) {
-		if(p.getType()==TypePokemon.Feu) {
-			this.hp-=p.getAtk()*2;
-		}
-		else if (p.getType()==TypePokemon.Eau || p.getType()==TypePokemon.Plante){ 
-			if(p.getAtk()==1) {this.hp-=1;}
-			else {
-			this.hp-=p.getAtk()/2;
-			}
-			
-		}
-	if(this.hp<0) {
-		this.hp=0;
-		
-	}
-		
+public class PokemonPlante extends Pokemon {
+
+	public PokemonPlante(String nom) {
+		super(nom, TypePokemon.PLANTE);
 	}
 
+	@Override
+	public void attaquer(Pokemon p) {
+		this.log("J'attaque " + p.getNom() + " : " + this.getType() + " vs " + p.getType());
+		p.subir(this);
+	}
+
+	@Override
+	public void subir(Pokemon p) {
+		switch (p.getType()) {
+			case FEU -> {
+				this.log("C'est très efficace !");
+				this.hp -= p.getAtk() * 2;
+			}
+			case EAU , PLANTE -> {
+				this.log("C'est peu efficace...");
+				this.hp -= Math.max(1, p.getAtk() / 2);
+			}
+			default -> this.hp -= p.getAtk();
+		}
+		if (this.hp < 0) {
+			this.hp = 0;
+		}
+	}
 }

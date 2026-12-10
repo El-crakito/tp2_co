@@ -23,27 +23,33 @@ public class Pokemon0 {
 	public int getHp() {return this.hp;}
 	public int getAtk() {return this.atk;}
 	
-	public boolean IsKO() {
-		if (this.hp<=0) {return true ;}
-		else {
-			return false;
-		}
+	public boolean isKO() {
+		return this.hp <= 0;
 	}
+
 	public void attaquer(Pokemon0 p) {
-		p.hp=p.hp-this.atk;
-		if(p.IsKO()) {
-			this.log(" Je suis KO");
+		this.log("J'attaque " + p.getNom());
+		p.hp -= this.atk;
+		if (p.hp < 0) {
+			p.hp = 0;
 		}
-		
+		if (p.isKO()) {
+			p.log("Je suis KO !");
+		}
 	}
+
+	private String prefixe() {
+		return "[Pokemon " + this.nom + "] : ";
+	}
+
+
 	public void soigner() {
 		this.hp=2*this.niveau;
 	}
 	
-	public void log(String s) {
-		System.out.println("[Pokemon "+this.nom+"]" + s);
+	public void log(String msg) {
+		System.out.println(this.prefixe() + msg);
 	}
-	
 	public String toString() {
 		
 		return (" je m'apelle  : "+ this.nom + "!"

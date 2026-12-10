@@ -9,6 +9,8 @@ public abstract class Pokemon {
 	protected int hp ; 
 	private int atk ;
 	private static java.util.Random random = new Random();
+	private final static int niveauMax = 50;
+
 	
 
 	
@@ -27,11 +29,11 @@ public abstract class Pokemon {
 	public int getAtk() {return this.atk;}
 	public TypePokemon getType() {return this.type;}
 	
-	public boolean IsKO() {
-		if (this.hp<=0) {return true ;}
-		else {
-			return false;
-		}
+	public boolean isKO() {
+		return this.hp <= 0;
+	}
+	private String prefixe() {
+		return "[Pokemon " + this.nom + "] : ";
 	}
 	public abstract void attaquer(Pokemon p);
 	public abstract void subir(Pokemon p);
@@ -39,10 +41,9 @@ public abstract class Pokemon {
 		this.hp=2*this.niveau;
 	}
 	
-	public void log(String s) {
-		System.out.println("[Pokemon "+this.nom+"]" + s);
+	public void log(String msg) {
+		System.out.println(this.prefixe() + msg);
 	}
-	
 	public String toString() {
 		
 		return (" je m'apelle  : "+ this.nom + "!" + 
