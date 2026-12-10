@@ -21,6 +21,7 @@ public class Maintest {
 		feu.attaquer(eau);
 		eau.log(eau.toString());
 		feu.log(feu.toString());*/
+		
 		System.out.println("\nTEST DRESSEURS\n");
 		Dresseur red = new Dresseur("Red");
 		red.log(red.toString());
@@ -34,6 +35,8 @@ public class Maintest {
 		red.combatre(blue);
 		red.log(red.toString());
 		blue.log(blue.toString());
+		
+		System.out.println("\nTEST EKIP\n");
 		System.out.println("\nNombre total de dresseurs : " + Dresseur.nbDresseurs);
 		for (Equipe e : Equipe.values()) {
 			System.out.println("Equipe " + e + " : " + Dresseur.nbParEquipe[e.ordinal()] + " dresseur(s)");
