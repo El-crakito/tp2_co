@@ -34,6 +34,10 @@ public class Maintest {
 		red.combatre(blue);
 		red.log(red.toString());
 		blue.log(blue.toString());
+		System.out.println("\nNombre total de dresseurs : " + Dresseur.nbDresseurs);
+		for (Equipe e : Equipe.values()) {
+			System.out.println("Equipe " + e + " : " + Dresseur.nbParEquipe[e.ordinal()] + " dresseur(s)");
+		}
 		}
 		
 	
