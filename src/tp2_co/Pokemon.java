@@ -15,14 +15,26 @@ public abstract class Pokemon {
 
 	
 	
-	public Pokemon(String nom  , TypePokemon type) {
-		this.nom=nom;
-		this.type=type;
-		this.niveau=random.nextInt(1,11);
-		this.hp=2*niveau;
-		this.atk=(niveau/2)+1;
-		
+	public Pokemon(String nom, TypePokemon type) {
+		this.nom = nom;
+		this.type = type;
+		this.initNiveau(random.nextInt(1, 11));
+	}
+
+	protected void initNiveau(int niveau) {
+		this.niveau = Math.min(niveau, niveauMax);
+		this.hp = 2 * this.niveau;
+		this.atk = (this.niveau / 2) + 1;
+	}
+
+	protected void perdreVie(int dommages) {
+		this.hp -= dommages;
+		if (this.hp < 0) {
+			this.hp = 0;
 		}
+	}
+	
+	
 	public String getNom() {return this.nom; }
 	public int getNiveau()  {return this.niveau;}
 	public int getHp() {return this.hp;}

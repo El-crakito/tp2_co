@@ -17,13 +17,13 @@ public class PokemonPlante extends Pokemon {
 		switch (p.getType()) {
 			case FEU -> {
 				this.log("C'est très efficace !");
-				this.hp -= p.getAtk() * 2;
+				this.perdreVie(p.getAtk() * 2);
 			}
 			case EAU , PLANTE -> {
 				this.log("C'est peu efficace...");
-				this.hp -= Math.max(1, p.getAtk() / 2);
+				this.perdreVie(Math.max(1, p.getAtk() / 2));
 			}
-			default -> this.hp -= p.getAtk();
+			default -> this.perdreVie(p.getAtk());
 		}
 		if (this.hp < 0) {
 			this.hp = 0;
