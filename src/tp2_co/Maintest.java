@@ -12,7 +12,7 @@ public class Maintest {
 	}
 
 	private static void testPokemonTypes() {
-		System.out.println("\n test type");
+		/*System.out.println("\n test type");
 		PokemonEau eau = new PokemonEau("Milobelus");
 		PokemonFeu feu = new PokemonFeu("gruikui");
 		eau.log(eau.toString());
@@ -20,8 +20,22 @@ public class Maintest {
 		eau.attaquer(feu);
 		feu.attaquer(eau);
 		eau.log(eau.toString());
-		feu.log(feu.toString());
-	}
+		feu.log(feu.toString());*/
+		System.out.println("\nTEST DRESSEURS\n");
+		Dresseur red = new Dresseur("Red");
+		red.log(red.toString());
+		red.capturerPokemons();
+		red.log(red.toString());
+		Dresseur blue = new Dresseur("Blue");
+		blue.log(blue.toString());
+		blue.capturerPokemons();
+		blue.log(blue.toString());
+		System.out.println("\nCOMBAT !\n");
+		red.combatre(blue);
+		red.log(red.toString());
+		blue.log(blue.toString());
+		}
+		
 	
 	
 	public static void main (String []args) {
